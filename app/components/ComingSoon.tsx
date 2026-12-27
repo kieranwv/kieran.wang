@@ -1,6 +1,4 @@
 import type { ReactNode } from "react";
-import { SiteFooter } from "./SiteFooter";
-import { SiteHeader } from "./SiteHeader";
 
 function Mark({ children }: { children: ReactNode }) {
   return (
@@ -49,14 +47,12 @@ export function TalksMark() {
 
 export function ComingSoon({ label, icon }: { label: string; icon: ReactNode }) {
   return (
-    <main id="top" className="coming-page">
-      <SiteHeader />
-      <section className="coming-soon" aria-label={label}>
-        {icon}
-        <h1>{label}</h1>
-        <p>Coming soon</p>
-      </section>
-      <SiteFooter />
+    <main id="top" className="flex-1 grid place-content-center justify-items-center px-5 py-16 text-center gap-2">
+      {icon}
+      <h1 className="text-[28px] font-semibold tracking-[-0.03em]">{label}</h1>
+      <p className="font-mono-tech text-xs uppercase tracking-widest" style={{ color: "var(--kw-muted)" }}>
+        Coming soon
+      </p>
     </main>
   );
 }

@@ -17,6 +17,7 @@ export type Entry = {
   href?: string;
   tag?: string;
   tone?: string;
+  icon?: string;
   order?: number;
   draft: boolean;
   content: string;
@@ -53,6 +54,13 @@ export function formatDate(value: unknown, slug: string, required = true) {
 
 export function formatPostDate(date: string) {
   return date.replaceAll("-", ".");
+}
+
+export function formatShortDate(date: string) {
+  if (/^\d{4}-\d{2}-\d{2}/.test(date)) {
+    return `${date.slice(5, 7)}/${date.slice(8, 10)}`;
+  }
+  return date.replaceAll("-", "/");
 }
 
 function optionalString(value: unknown) {
@@ -98,6 +106,7 @@ export function parseEntry(slug: string, raw: string, options: { dateRequired?: 
     href,
     tag: optionalString(data.tag),
     tone: optionalString(data.tone),
+    icon: optionalString(data.icon),
     order: optionalNumber(data.order),
     draft: data.draft === true,
     content: content.trim(),
